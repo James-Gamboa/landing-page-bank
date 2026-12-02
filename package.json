@@ -6,16 +6,24 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx --ignore-path .gitignore",
+    "typecheck": "tsc --noEmit",
+    "audit:prod": "yarn audit --groups dependencies --level high",
+    "audit:node": "is-my-node-vulnerable",
+    "audit:lockfile": "lockfile-lint --path yarn.lock --type yarn --allowed-hosts yarn npm --validate-https",
+    "audit:secrets": "gitleaks git --redact --verbose",
+    "audit:secrets:staged": "gitleaks git --pre-commit --staged --redact --verbose",
+    "audit:sast": "semgrep scan --config p/nextjs --config p/react --config p/typescript --config p/nodejsscan --metrics=off --error",
+    "validate": "yarn run audit:lockfile && yarn run audit:node && yarn run audit:prod && yarn run typecheck"
   },
   "dependencies": {
     "framer-motion": "^10.16.4",
-    "next": "13.5.4",
+    "next": "16.5.0",
     "react": "^18",
     "react-countup": "^6.4.2",
     "react-dom": "^18",
     "react-icons": "^4.11.0",
-    "swiper": "^10.3.1"
+    "swiper": "12.1.2"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -24,8 +32,13 @@
     "autoprefixer": "^10",
     "eslint": "^8",
     "eslint-config-next": "13.5.4",
+    "is-my-node-vulnerable": "^1.6.1",
+    "lockfile-lint": "^5.1.1",
     "postcss": "^8",
     "tailwindcss": "^3",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=24.22.3"
   }
 }
