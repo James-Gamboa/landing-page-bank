@@ -10,7 +10,9 @@ export function CounterData() {
                 {dataCounter.map(({ id, startNumber, endNumber, text }) => (
                     <div key={id} className="py-5 text-2xl text-center md:text-left">
                         +
-                        <CountUp start={startNumber} end={endNumber} duration={1.5} enableScrollSpy />
+                        <CountUp start={startNumber} end={endNumber} duration={1.5} enableScrollSpy>
+                            {({ countUpRef }) => <span ref={countUpRef} />}
+                        </CountUp>
                         {" "}
                         <span className="degradedBlue bg-blueLight">{text}</span>
                     </div>
